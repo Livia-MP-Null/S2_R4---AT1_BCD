@@ -1,38 +1,38 @@
 
 ```mermaid
 erDiagram
-    ALUNOS {
-        INT ID_aluno PK "UNIQUE AUTOINCREMENT"
-        VARCHAR nome "NOT NULL"
-        VARCHAR matricula "UNIQUE NOT NULL"
-        VARCHAR email "NULL"
-        TIMESTAMP data_cad "NOT NULL DEFAULT CURRENT_TIMESTAMP"
+    alunos {
+        INT id_aluno PK "AUTO_INCREMENT"
+        VARCHAR nome "VARCHAR(100) NOT NULL"
+        VARCHAR matricula "VARCHAR(20) UNIQUE NOT NULL"
+        VARCHAR email "VARCHAR(150) NULL"
+        TIMESTAMP data_cad "DEFAULT CURRENT_TIMESTAMP"
     }
 
-    LIVROS {
-        INT ID_livro PK "UNIQUE AUTOINCREMENT"
-        VARCHAR titulo "NOT NULL"
-        VARCHAR autor "NOT NULL"
-        DATE ano_publicacao "NOT NULL"
-        TIMESTAMP data_cad "NOT NULL DEFAULT CURRENT_TIMESTAMP"
+    livros {
+        INT id_livro PK "AUTO_INCREMENT"
+        VARCHAR titulo "VARCHAR(150) NOT NULL"
+        VARCHAR autor "VARCHAR(100) NOT NULL"
+        YEAR ano_publicacao "NOT NULL"
+        TIMESTAMP data_cad "DEFAULT CURRENT_TIMESTAMP"
     }
 
-    EMPRESTIMO {
-        INT ID_emprestimo PK "UNIQUE AUTOINCREMENT"
-        INT ID_aluno FK "NOT NULL"
+    emprestimos {
+        INT id_emprestimo PK "AUTO_INCREMENT"
+        INT id_aluno FK "NOT NULL"
         DATE data_emprestimo "NOT NULL"
         DATE data_devolucao "NULL"
-        TIMESTAMP data_cad "NOT NULL DEFAULT CURRENT_TIMESTAMP"
+        TIMESTAMP data_cad "DEFAULT CURRENT_TIMESTAMP"
     }
 
-    ITENS_EMPRESTIMO {
-        INT ID_emprestimo FK "NOT NULL"
-        INT ID_livro FK "NOT NULL"
+    itens_emprestimo {
+        INT id_emprestimo PK,FK "NOT NULL"
+        INT id_livro PK,FK "NOT NULL"
     }
 
-    ALUNOS ||--|{ EMPRESTIMO : "faz"
-    EMPRESTIMO ||--|{ ITENS_EMPRESTIMO : "contem"
-    LIVROS ||--|{ ITENS_EMPRESTIMO : "é incluído em"
+    alunos ||--o{ emprestimos : "realiza"
+    emprestimos ||--|{ itens_emprestimo : "contem"
+    livros ||--o{ itens_emprestimo : "incluido em"
 
 
 ```
