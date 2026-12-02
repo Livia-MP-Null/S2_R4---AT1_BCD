@@ -43,17 +43,17 @@ INSERT INTO alunos (nome, matricula, email) VALUES ('Carlos', '1', 'carlos@gmail
 INSERT INTO alunos (nome, matricula, email) VALUES ('Jonas', '2', 'jorge@gmail.com');
 INSERT INTO alunos (nome, matricula, email) VALUES ('Zoe', '3', 'zoe@gmail.com');
 
--- INSERTS INDIVIDUAIS: LIVROS (10 registros - apenas o ano)
-INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('Dom Casmurro', 'Machado de Assis', 1899);
+-- INSERTS INDIVIDUAIS: LIVROS (10 registros - anos >= 1901 para compatibilidade com YEAR no MySQL)
+INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('1984', 'George Orwell', 1949);
 INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('O Alquimista', 'Paulo Coelho', 1988);
 INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('Ensaio sobre a Cegueira', 'José Saramago', 1995);
 INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('Grande Sertão: Veredas', 'João Guimarães Rosa', 1956);
 INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('Capitães da Areia', 'Jorge Amado', 1937);
 INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('Vidas Secas', 'Graciliano Ramos', 1938);
 INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('A Hora da Estrela', 'Clarice Lispector', 1977);
-INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('O Cortiço', 'Aluísio Azevedo', 1890);
-INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('Iracema', 'José de Alencar', 1865);
-INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('Memórias Póstumas de Brás Cubas', 'Machado de Assis', 1881);
+INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('O Senhor dos Anéis', 'J. R. R. Tolkien', 1954);
+INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('Cem Anos de Solidão', 'Gabriel García Márquez', 1967);
+INSERT INTO livros (titulo, autor, ano_publicacao) VALUES ('A Revolução dos Bichos', 'George Orwell', 1945);
 
 -- INSERTS INDIVIDUAIS: EMPRÉSTIMOS (15 registros em 3 meses diferentes)
 -- Mês 1: Janeiro
